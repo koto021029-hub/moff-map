@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>中目黒クリエイターズギルド #01 | ACCESS MAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a1a8a;
+  --purple: #4040cc;
+  --teal: #00e5c0;
+  --mint: #c5f5ec;
+  --salmon: #ffb3a0;
+  --peach: #ffd6cc;
+  --yellow: #ffe066;
+  --white: #ffffff;
+}
+
+html, body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* =====================
+   PAGE 1: タイトル
+===================== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景ブロブ */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ===== HERO ===== */
+#hero {
+  background: var(--navy);
+  padding: 60px 28px 48px;
+}
+
+#hero .blob1 {
+  width: 300px; height: 300px;
+  background: var(--purple);
+  top: -100px; right: -80px;
+  opacity: 0.5;
+}
+#hero .blob2 {
+  width: 200px; height: 200px;
+  background: #1e3a8a;
+  bottom: 100px; left: -60px;
+  opacity: 0.4;
+}
+#hero .blob3 {
+  width: 100px; height: 100px;
+  background: var(--teal);
+  top: 260px; right: -20px;
+  opacity: 0.2;
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.tag {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.event-number {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  color: var(--salmon);
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.event-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.event-title .outline {
+  font-weight: 900;
+  -webkit-text-stroke: 1.5px var(--white);
+  color: transparent;
+  display: block;
+}
+
+.event-title .fill {
+  font-weight: 900;
+  -webkit-text-stroke: 1.5px var(--teal);
+  color: transparent;
+  display: block;
+}
+
+.event-subtitle {
+  font-size: 14px;
+  color: var(--mint);
+  letter-spacing: 0.08em;
+  margin-bottom: 40px;
+}
+
+/* 提灯アニメ */
+.lantern-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 100px;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.lantern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: sway 3s ease-in-out infinite;
+}
+.lantern:nth-child(2) { animation-delay: 0.4s; margin-top: 16px; }
+.lantern:nth-child(3) { animation-delay: 0.8s; margin-top: 8px; }
+.lantern:nth-child(4) { animation-delay: 1.2s; margin-top: 24px; }
+.lantern:nth-child(5) { animation-delay: 1.6s; margin-top: 4px; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.lantern-string { width: 1px; height: 22px; background: rgba(255,255,255,0.3); }
+.lantern-body {
+  width: 28px; height: 40px;
+  border-radius: 50% / 45%;
+  position: relative;
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.15);
+  filter: saturate(1.8) brightness(1.15);
+}
+.lantern-body::before {
+  content: '';
+  position: absolute;
+  top: 6px; left: 4px; right: 4px; bottom: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.lantern-cap {
+  width: 22px; height: 5px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.25);
+}
+.lantern-tail { width: 1px; height: 12px; background: rgba(255,255,255,0.2); }
+
+/* 星 */
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+
+/* インフォカード */
+.info-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+.info-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.info-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.info-icon.teal { background: rgba(0,201,167,0.2); }
+.info-icon.salmon { background: rgba(255,140,122,0.2); }
+
+.info-label { font-size: 10px; color: rgba(255,255,255,0.4); margin-bottom: 3px; letter-spacing: 0.1em; }
+.info-value { font-size: 14px; color: var(--white); font-weight: 700; }
+
+.divider { height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0 24px; }
+
+.map-label { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; margin-bottom: 12px; }
+
+.route-bar {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.route-point { text-align: center; }
+.route-name { font-size: 13px; color: var(--white); font-weight: 700; }
+.route-sub { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+.route-dots { display: flex; align-items: center; gap: 5px; }
+.route-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: blink 1.5s ease-in-out infinite;
+}
+.route-dot:nth-child(2) { animation-delay: 0.3s; }
+.route-dot:nth-child(3) { animation-delay: 0.6s; }
+@keyframes blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.route-time { font-size: 10px; color: var(--teal); font-weight: 700; margin-top: 4px; text-align: center; }
+
+.cta-btn {
+  display: block;
+  width: 100%;
+  background: var(--teal);
+  color: var(--navy);
+  border: none;
+  border-radius: 50px;
+  padding: 17px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: opacity 0.2s;
+}
+.cta-btn:active { opacity: 0.8; }
+
+.bottom-accent {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.1em;
+  padding-bottom: 8px;
+}
+
+/* =====================
+   PAGE 2: MAP
+===================== */
+#map-page {
+  background: var(--navy);
+  padding: 0;
+  display: none;
+}
+
+.map-header {
+  padding: 56px 24px 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.map-header-tag { font-size: 10px; letter-spacing: 0.15em; color: var(--teal); margin-bottom: 6px; }
+.map-header-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.map-header-sub { font-size: 11px; color: rgba(255,255,255,0.35); }
+.map-badges { display: flex; gap: 8px; margin-top: 10px; }
+.map-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0,201,167,0.15);
+  border: 1px solid rgba(0,201,167,0.3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 380px;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.map-fade-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 40px;
+  background: linear-gradient(to bottom, var(--navy), transparent);
+  pointer-events: none; z-index: 3;
+}
+.map-fade-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
+  background: linear-gradient(to top, var(--navy), transparent);
+  pointer-events: none; z-index: 3;
+}
+
+.map-note {
+  margin: 14px 20px 0;
+  background: rgba(0,201,167,0.08);
+  border: 1px solid rgba(0,201,167,0.2);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: rgba(127,237,215,0.85);
+  line-height: 1.7;
+}
+
+.map-pills {
+  display: flex; gap: 8px;
+  overflow-x: auto; padding: 12px 20px 0;
+  scrollbar-width: none;
+}
+.map-pills::-webkit-scrollbar { display: none; }
+.pill {
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  white-space: nowrap;
+}
+.pill.active {
+  background: rgba(0,201,167,0.15);
+  border-color: rgba(0,201,167,0.35);
+  color: var(--teal);
+}
+
+/* =====================
+   PAGE 3: STEPS
+===================== */
+#steps-page {
+  background: var(--navy);
+  padding: 0;
+  display: none;
+}
+
+.steps-header {
+  padding: 56px 24px 20px;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.steps-header .blob {
+  width: 160px; height: 160px;
+  background: var(--teal);
+  top: -50px; right: -50px;
+  opacity: 0.07;
+}
+
+.steps-header-tag { font-size: 10px; letter-spacing: 0.15em; color: var(--teal); margin-bottom: 6px; }
+.steps-header-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.steps-header-sub { font-size: 11px; color: rgba(255,255,255,0.35); }
+.steps-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,201,167,0.15);
+  border: 1px solid rgba(0,201,167,0.3);
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.river-note {
+  margin: 0 20px 20px;
+  background: rgba(0,201,167,0.08);
+  border: 1px solid rgba(0,201,167,0.2);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--mint);
+  line-height: 1.6;
+}
+
+.steps-list { padding: 0 20px 24px; }
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+.step { display: flex; gap: 0; position: relative; }
+.step-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+  flex-shrink: 0;
+}
+.step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+.step-line { width: 1px; flex: 1; min-height: 20px; }
+.step-right { flex: 1; padding: 4px 0 22px 4px; }
+.step-action { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 4px; line-height: 1.4; }
+.step-landmark { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+.step-distance { display: inline-block; font-size: 10px; color: rgba(255,255,255,0.25); margin-top: 4px; }
+
+.step-highlight {
+  background: rgba(0,201,167,0.09);
+  border: 1px solid rgba(0,201,167,0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+.step-highlight .step-action { color: var(--teal); }
+.step-highlight .step-landmark { color: rgba(127,237,215,0.65); }
+.step-highlight .step-distance { color: rgba(0,201,167,0.45); }
+
+.start-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ゴール */
+.goal-card {
+  margin: 0 20px;
+  background: var(--salmon);
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.goal-circle {
+  position: absolute;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  right: -30px; top: -30px;
+}
+.goal-tag { font-size: 10px; letter-spacing: 0.15em; color: rgba(26,26,110,0.65); margin-bottom: 6px; font-weight: 700; }
+.goal-name {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 20px;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.goal-address { font-size: 11px; color: rgba(26,26,110,0.55); line-height: 1.6; }
+.goal-emoji { font-size: 36px; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+
+/* =====================
+   PAGE 4: ARRIVAL
+===================== */
+#arrival-page {
+  background: var(--navy);
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.arrival-blob1 {
+  width: 320px; height: 320px;
+  background: var(--teal);
+  top: -100px; right: -100px;
+  opacity: 0.12;
+}
+.arrival-blob2 {
+  width: 240px; height: 240px;
+  background: var(--salmon);
+  bottom: 100px; left: -80px;
+  opacity: 0.1;
+}
+
+.arrival-content {
+  position: relative;
+  z-index: 2;
+  padding: 80px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.arrival-icon {
+  font-size: 72px;
+  margin-bottom: 24px;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.arrival-tag {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.arrival-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 36px;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.arrival-title span { color: var(--teal); }
+
+.arrival-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.arrival-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 36px;
+}
+
+.arrival-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.a-icon {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.a-icon.teal { background: rgba(0,201,167,0.2); }
+.a-icon.salmon { background: rgba(255,140,122,0.2); }
+.a-icon.yellow { background: rgba(255,224,102,0.2); }
+
+.a-label { font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 3px; letter-spacing: 0.08em; }
+.a-value { font-size: 14px; color: var(--white); font-weight: 700; line-height: 1.4; }
+
+.arrival-message {
+  background: rgba(0,201,167,0.1);
+  border: 1px solid rgba(0,201,167,0.25);
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 14px;
+  color: var(--mint);
+  line-height: 1.8;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.moff-logo {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 28px;
+  color: rgba(255,255,255,0.15);
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+/* =====================
+   共通ナビゲーション
+===================== */
+.nav-row {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px 40px;
+}
+
+.nav-btn-back {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+}
+
+.nav-btn-next {
+  flex: 2;
+  background: var(--teal);
+  color: var(--navy);
+  border: none;
+  border-radius: 50px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+}
+
+.nav-btn-next:active, .nav-btn-back:active { opacity: 0.8; }
+
+.page-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 0 0;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+.dot.active { background: var(--teal); width: 18px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1: HERO ===================== -->
+<div id="hero-page" class="page">
+  <div class="stars">
+    <div class="star" style="width:2px;height:2px;top:8%;left:8%;animation-delay:0s"></div>
+    <div class="star" style="width:3px;height:3px;top:12%;left:40%;animation-delay:0.5s"></div>
+    <div class="star" style="width:2px;height:2px;top:6%;left:70%;animation-delay:1s"></div>
+    <div class="star" style="width:2px;height:2px;top:18%;left:20%;animation-delay:0.3s"></div>
+    <div class="star" style="width:3px;height:3px;top:22%;left:85%;animation-delay:0.8s"></div>
+    <div class="star" style="width:2px;height:2px;top:30%;left:55%;animation-delay:1.2s"></div>
+  </div>
+
+  <div class="bg-blob blob1" style="position:absolute;width:300px;height:300px;background:#2d2b8f;top:-100px;right:-80px;opacity:0.5;border-radius:50%;"></div>
+  <div class="bg-blob blob2" style="position:absolute;width:200px;height:200px;background:#1e3a8a;bottom:120px;left:-60px;opacity:0.4;border-radius:50%;"></div>
+
+  <div style="padding: 64px 28px 48px; position: relative; z-index: 2; flex: 1;">
+    <div class="tag">✦ MOFF presents</div>
+    <div class="event-number">#01 — FIRST EDITION</div>
+    <div class="event-title"><span class="outline">NAKAMEGURO</span><span class="fill">クリエイターズギルド</span></div>
+    <div class="event-subtitle" style="opacity:0.45;letter-spacing:0.08em;font-size:12px;">Nakameguro Creators Guild&nbsp;&nbsp;/&nbsp;&nbsp;Supported by MOFF</div>
+
+    <svg viewBox="0 0 335 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;margin-bottom:8px;">
+      <rect width="335" height="180" fill="none"/>
+      <circle cx="15" cy="12" r="1" fill="white" opacity="0.5"/>
+      <circle cx="50" cy="8" r="1.2" fill="white" opacity="0.4"/>
+      <circle cx="90" cy="18" r="1" fill="white" opacity="0.6"/>
+      <circle cx="145" cy="6" r="1" fill="white" opacity="0.5"/>
+      <circle cx="195" cy="15" r="1.2" fill="white" opacity="0.4"/>
+      <circle cx="250" cy="9" r="1" fill="white" opacity="0.5"/>
+      <circle cx="305" cy="18" r="1" fill="white" opacity="0.4"/>
+      <circle cx="72" cy="28" r="1" fill="white" opacity="0.3"/>
+      <circle cx="175" cy="30" r="1" fill="white" opacity="0.35"/>
+      <circle cx="280" cy="25" r="1" fill="white" opacity="0.3"/>
+      <circle cx="298" cy="22" r="13" fill="#ffe8a0" opacity="0.9"/>
+      <circle cx="305" cy="17" r="10" fill="#1a1a8a"/>
+      <rect x="0" y="95" width="25" height="85" fill="#202095" opacity="0.7"/>
+      <rect x="23" y="82" width="20" height="98" fill="#1e1e8a" opacity="0.7"/>
+      <rect x="41" y="90" width="18" height="90" fill="#202095" opacity="0.6"/>
+      <rect x="57" y="100" width="15" height="80" fill="#1e1e8a" opacity="0.6"/>
+      <rect x="252" y="88" width="20" height="92" fill="#1e1e8a" opacity="0.7"/>
+      <rect x="270" y="96" width="24" height="84" fill="#202095" opacity="0.6"/>
+      <rect x="292" y="82" width="20" height="98" fill="#1e1e8a" opacity="0.7"/>
+      <rect x="310" y="92" width="25" height="88" fill="#202095" opacity="0.6"/>
+      <rect x="4" y="100" width="4" height="4" rx="1" fill="#ffe066" opacity="0.45"/>
+      <rect x="12" y="100" width="4" height="4" rx="1" fill="#ffe066" opacity="0.3"/>
+      <rect x="4" y="110" width="4" height="4" rx="1" fill="#00e5c0" opacity="0.35"/>
+      <rect x="27" y="88" width="4" height="4" rx="1" fill="#ffe066" opacity="0.45"/>
+      <rect x="256" y="94" width="4" height="4" rx="1" fill="#ffe066" opacity="0.4"/>
+      <rect x="296" y="88" width="4" height="4" rx="1" fill="#ffe066" opacity="0.45"/>
+      <rect x="314" y="98" width="4" height="4" rx="1" fill="#00e5c0" opacity="0.4"/>
+      <rect x="0" y="112" width="42" height="68" fill="#141465"/>
+      <rect x="40" y="104" width="30" height="76" fill="#121260"/>
+      <rect x="68" y="116" width="24" height="64" fill="#141465"/>
+      <rect x="238" y="108" width="32" height="72" fill="#121260"/>
+      <rect x="268" y="114" width="26" height="66" fill="#141465"/>
+      <rect x="292" y="102" width="43" height="78" fill="#121260"/>
+      <rect x="5" y="118" width="5" height="5" rx="1" fill="#ffe066" opacity="0.85"/>
+      <rect x="14" y="118" width="5" height="5" rx="1" fill="#00e5c0" opacity="0.65"/>
+      <rect x="5" y="128" width="5" height="5" rx="1" fill="#ffe066" opacity="0.6"/>
+      <rect x="44" y="110" width="5" height="5" rx="1" fill="#ffe066" opacity="0.8"/>
+      <rect x="53" y="110" width="5" height="5" rx="1" fill="#00e5c0" opacity="0.55"/>
+      <rect x="242" y="114" width="5" height="5" rx="1" fill="#ffe066" opacity="0.8"/>
+      <rect x="251" y="114" width="5" height="5" rx="1" fill="#00e5c0" opacity="0.6"/>
+      <rect x="272" y="120" width="5" height="5" rx="1" fill="#ffe066" opacity="0.75"/>
+      <rect x="296" y="108" width="5" height="5" rx="1" fill="#00e5c0" opacity="0.6"/>
+      <rect x="305" y="108" width="5" height="5" rx="1" fill="#ffe066" opacity="0.8"/>
+      <line x1="104" y1="180" x2="104" y2="138" stroke="#3a2010" stroke-width="2.5"/>
+      <line x1="104" y1="155" x2="92" y2="146" stroke="#3a2010" stroke-width="1.5"/>
+      <line x1="104" y1="150" x2="116" y2="143" stroke="#3a2010" stroke-width="1.5"/>
+      <circle cx="104" cy="132" r="13" fill="#ffb7c5" opacity="0.72"/>
+      <circle cx="92" cy="140" r="9" fill="#ffb7c5" opacity="0.58"/>
+      <circle cx="116" cy="138" r="10" fill="#ffb7c5" opacity="0.62"/>
+      <line x1="232" y1="180" x2="232" y2="138" stroke="#3a2010" stroke-width="2.5"/>
+      <line x1="232" y1="155" x2="220" y2="146" stroke="#3a2010" stroke-width="1.5"/>
+      <line x1="232" y1="150" x2="244" y2="143" stroke="#3a2010" stroke-width="1.5"/>
+      <circle cx="232" cy="132" r="12" fill="#ffb7c5" opacity="0.68"/>
+      <circle cx="220" cy="140" r="8" fill="#ffb7c5" opacity="0.54"/>
+      <circle cx="244" cy="138" r="9" fill="#ffb7c5" opacity="0.58"/>
+      <path d="M 0 150 Q 84 144 168 148 Q 252 152 335 146" fill="#1a3a7a"/>
+      <rect x="0" y="150" width="335" height="30" fill="#1a3a7a"/>
+      <path d="M 30 153 Q 70 150 110 153" fill="none" stroke="rgba(100,180,255,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 190 149 Q 230 146 270 150" fill="none" stroke="rgba(100,180,255,0.18)" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="280" cy="155" rx="10" ry="3" fill="#ffe8a0" opacity="0.08"/>
+      <rect x="0" y="144" width="335" height="7" fill="#0f0f48"/>
+      <rect x="0" y="173" width="335" height="7" fill="#0f0f48"/>
+      <line x1="128" y1="180" x2="128" y2="138" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+      <path d="M 128 138 Q 128 132 136 132" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+      <circle cx="136" cy="132" r="3" fill="#ffe8a0" opacity="0.8"/>
+      <line x1="208" y1="180" x2="208" y2="138" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+      <path d="M 208 138 Q 208 132 200 132" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+      <circle cx="200" cy="132" r="3" fill="#ffe8a0" opacity="0.8"/>
+    </svg>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon teal">📅</div>
+        <div>
+          <div class="info-label">DATE</div>
+          <div class="info-value">2026年5月28日（木）18:00〜</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon salmon">📍</div>
+        <div>
+          <div class="info-label">VENUE</div>
+          <div class="info-value">CONTRAL nakameguro / 中目黒</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="map-label">▸ アクセスガイド</div>
+    <div class="route-bar">
+      <div class="route-point">
+        <div class="route-name">中目黒駅</div>
+        <div class="route-sub">東急東横線（東京メトロ日比谷線）</div>
+      </div>
+      <div>
+        <div class="route-dots">
+          <div class="route-dot"></div>
+          <div class="route-dot"></div>
+          <div class="route-dot"></div>
+        </div>
+        <div class="route-time">徒歩 約8分</div>
+      </div>
+      <div class="route-point">
+        <div class="route-name">MOFFオフィス</div>
+        <div class="route-sub">CONTRAL nakameguro</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 0 28px;">
+    <div class="page-indicator">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn-next" style="flex:1;" onclick="showPage('map-page', 1)">順路を確認する →</button>
+  </div>
+  <div class="bottom-accent">MOFF × NAKAMEGURO CREATIVE COMMUNITY</div>
+</div>
+
+<!-- ===================== PAGE 2: MAP ===================== -->
+<div id="map-page" class="page" style="display:none;">
+  <div class="map-header">
+    <div class="map-header-tag">▸ MAP</div>
+    <div class="map-header-title">中目黒駅 → MOFF</div>
+    <div class="map-header-sub">CONTRAL NAKAMEGURO #001</div>
+    <div class="map-badges">
+      <div class="map-badge">🚶 約8分</div>
+      <div class="map-badge">📍 600m</div>
+    </div>
+  </div>
+
+  <div class="map-container" style="position:relative;height:440px;">
+    <div id="leaflet-map" style="width:100%;height:100%;"></div>
+    <div class="map-fade-top"></div>
+    <div class="map-fade-bottom"></div>
+
+    <!-- タップポップアップ -->
+    <div id="map-popup" style="display:none;position:absolute;bottom:50px;left:50%;transform:translateX(-50%);background:white;border-radius:14px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:1000;min-width:200px;max-width:280px;">
+      <div id="popup-title" style="font-size:13px;font-weight:700;color:#12125a;margin-bottom:4px;"></div>
+      <div id="popup-body" style="font-size:11px;color:#666;line-height:1.6;"></div>
+      <button onclick="document.getElementById('map-popup').style.display='none'" style="position:absolute;top:8px;right:10px;background:none;border:none;font-size:16px;color:#aaa;cursor:pointer;">×</button>
+    </div>
+  </div>
+
+  <div class="map-note">
+    🌊 ランドマークをタップすると詳細が見られます。
+  </div>
+
+  <div style="padding: 12px 20px 0;">
+    <div class="page-indicator">
+      <div class="dot"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn-back" onclick="showPage('hero-page', 0)">← 戻る</button>
+    <button class="nav-btn-next" onclick="showPage('steps-page', 2)">ステップ案内へ →</button>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3: STEPS ===================== -->
+<div id="steps-page" class="page" style="display:none;">
+  <div class="steps-header">
+    <div class="bg-blob blob" style="position:absolute;width:160px;height:160px;background:#00c9a7;top:-50px;right:-50px;opacity:0.07;border-radius:50%;"></div>
+    <div style="position:relative;z-index:2;">
+      <div class="steps-header-tag">▸ STEP BY STEP</div>
+      <div class="steps-header-title">順路ガイド</div>
+      <div class="steps-header-sub">中目黒駅 → CONTRAL NAKAMEGURO</div>
+      <div class="steps-time-badge">🚶 徒歩 約8分 ／ 600m</div>
+    </div>
+  </div>
+
+  <div class="river-note" style="margin:0 20px 20px;">
+    <span style="font-size:22px;">🌊</span>
+    <span>目黒川沿いを歩くルートです。<br>夜風を感じながら来てください。</span>
+  </div>
+
+  <div class="steps-list">
+    <div class="section-label">ROUTE GUIDE</div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="start-dot">🚉</div>
+        <div class="step-line" style="background:rgba(0,201,167,0.15);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-action">中目黒駅 西口を出る</div>
+        <div class="step-landmark">東急東横線・東京メトロ日比谷線</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(0,201,167,0.2);color:var(--teal);">1</div>
+        <div class="step-line" style="background:rgba(0,201,167,0.15);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-action">斜め左へ進む</div>
+        <div class="step-landmark">三菱UFJ銀行ATMを右手に通過</div>
+        <div class="step-distance">約60m</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(255,140,122,0.2);color:var(--salmon);">2</div>
+        <div class="step-line" style="background:rgba(255,140,122,0.12);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-action">スタバ・蔦屋書店の角を右折</div>
+        <div class="step-landmark">山手通りに入ります</div>
+        <div class="step-distance">約8m</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(255,224,102,0.2);color:var(--yellow);">3</div>
+        <div class="step-line" style="background:rgba(255,224,102,0.1);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-action">左折する</div>
+        <div class="step-landmark">シュマッツ中目黒を左手に通過</div>
+        <div class="step-distance">約84m</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(0,201,167,0.3);color:var(--teal);">4</div>
+        <div class="step-line" style="background:rgba(0,201,167,0.15);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-highlight">
+          <div class="step-action">左折 → 目黒川沿いへ 🌊</div>
+          <div class="step-landmark">SABON l'Atelier SPAを通過<br>川沿いをまっすぐ進みます<br>夜の中目黒、いちばん好きな道です</div>
+          <div class="step-distance">約260m（いちばん長い区間）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(255,140,122,0.2);color:var(--salmon);">5</div>
+        <div class="step-line" style="background:rgba(255,140,122,0.1);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-action">Mark Matsuoka Grillの先を右折</div>
+        <div class="step-landmark">川沿いを離れて路地へ</div>
+        <div class="step-distance">約20m</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(127,237,215,0.15);color:var(--mint);">6</div>
+        <div class="step-line" style="background:rgba(127,237,215,0.08);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-action">左折する</div>
+        <div class="step-landmark">TOMOパーキング目黒青葉台第三を通過</div>
+        <div class="step-distance">約210m</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(255,196,176,0.2);color:var(--peach);">7</div>
+        <div class="step-line" style="background:rgba(255,255,255,0.06);"></div>
+      </div>
+      <div class="step-right">
+        <div class="step-action">右折する</div>
+        <div class="step-landmark">GENERAL STOREを左手に通過<br>目的地は前方左側です</div>
+        <div class="step-distance">約43m</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="goal-card">
+    <div class="goal-circle"></div>
+    <div class="goal-tag">🎉 GOAL</div>
+    <div class="goal-name">CONTRAL<br>NAKAMEGURO</div>
+    <div class="goal-address">東京都目黒区青葉台1-14-4<br>001号室</div>
+    <div class="goal-emoji">🏮</div>
+  </div>
+
+  <div style="padding: 16px 20px 0;">
+    <div class="page-indicator">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn-back" onclick="showPage('map-page', 1)">← 戻る</button>
+    <button class="nav-btn-next" onclick="showPage('arrival-page', 3)">到着！ →</button>
+  </div>
+</div>
+
+<!-- ===================== PAGE 4: ARRIVAL ===================== -->
+<div id="arrival-page" class="page" style="display:none;">
+  <div class="bg-blob" style="position:absolute;width:320px;height:320px;background:#00c9a7;top:-100px;right:-100px;opacity:0.1;border-radius:50%;"></div>
+  <div class="bg-blob" style="position:absolute;width:240px;height:240px;background:#ff8c7a;bottom:100px;left:-80px;opacity:0.08;border-radius:50%;"></div>
+
+  <div class="arrival-content">
+    <div class="arrival-icon">🏮</div>
+    <div class="arrival-tag">✦ ようこそ！</div>
+    <div class="arrival-title">到着！<br><span>ギルド</span>へ。</div>
+    <div class="arrival-sub">
+      中目黒の夜に、<br>
+      クリエイターたちが集まります。<br>
+      今日はゆっくり楽しんでいってください。
+    </div>
+
+    <div class="arrival-cards">
+      <div class="arrival-card">
+        <div class="a-icon teal">🏠</div>
+        <div>
+          <div class="a-label">VENUE</div>
+          <div class="a-value">CONTRAL NAKAMEGURO<br>001号室</div>
+        </div>
+      </div>
+      <div class="arrival-card">
+        <div class="a-icon salmon">🎨</div>
+        <div>
+          <div class="a-label">WHAT TO DO</div>
+          <div class="a-value">作品を見せて、話して、<br>つながろう</div>
+        </div>
+      </div>
+      <div class="arrival-card">
+        <div class="a-icon yellow">🌙</div>
+        <div>
+          <div class="a-label">TONIGHT</div>
+          <div class="a-value">中目黒クリエイターズギルド #01<br>Supported by MOFF</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrival-message">
+      「中目黒から、クリエイターたちが<br>
+      つながれるギルドを作りたい」<br><br>
+      そんな想いから生まれたこのコミュニティ。<br>
+      今夜が、その第一歩です。🏮
+    </div>
+
+    <div class="moff-logo">moff</div>
+  </div>
+
+  <div style="padding: 0 20px;">
+    <div class="page-indicator">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot active"></div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn-back" onclick="showPage('steps-page', 2)">← 戻る</button>
+    <button class="nav-btn-next" style="background:var(--salmon);" onclick="showPage('hero-page', 0)">最初から見る 🏮</button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Leafletマップ初期化
+let mapInitialized = false;
+
+function initMap() {
+  if (mapInitialized) return;
+  mapInitialized = true;
+
+  const map = L.map('leaflet-map', {
+    zoomControl: false,
+    scrollWheelZoom: false,
+    attributionControl: false
+  }).setView([35.6462, 139.6948], 16);
+
+  // タイルレイヤー（カスタムスタイル）
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18
+  }).addTo(map);
+
+  // ルートライン
+  const route = [
+    [35.6442, 139.6988], // 中目黒駅
+    [35.6445, 139.6978], // 駅前→南へ
+    [35.6448, 139.6965], // 山手通りへ
+    [35.6452, 139.6950], // 左折
+    [35.6455, 139.6938], // 目黒川沿いへ
+    [35.6458, 139.6925], // 川沿い北上開始
+    [35.6462, 139.6918], // 宿山橋方面
+    [35.6466, 139.6912], // 川沿い
+    [35.6470, 139.6918], // 宿山橋
+    [35.6474, 139.6928], // 橋を渡る
+    [35.6477, 139.6938], // 右折
+    [35.6479, 139.6948], // 路地
+    [35.6480, 139.6961], // MOFF
+  ];
+
+  // ルートのグロー
+  L.polyline(route, {
+    color: '#00e5c0',
+    weight: 10,
+    opacity: 0.2,
+    lineCap: 'round',
+    lineJoin: 'round'
+  }).addTo(map);
+
+  // メインルートライン
+  L.polyline(route, {
+    color: '#00e5c0',
+    weight: 4,
+    opacity: 0.95,
+    lineCap: 'round',
+    lineJoin: 'round',
+    dashArray: null
+  }).addTo(map);
+
+  // ランドマークデータ
+  const landmarks = [
+    {
+      latlng: [35.6442, 139.6988],
+      color: '#ffe066',
+      emoji: '🚉',
+      title: '中目黒駅 西口',
+      body: '東急東横線・東京メトロ日比谷線<br>西口を出て斜め左へ進みます。'
+    },
+    {
+      latlng: [35.6452, 139.6970],
+      color: '#ffb3a0',
+      emoji: '☕',
+      title: 'スタバ・蔦屋書店',
+      body: 'この角を右折して山手通りへ。<br>中目黒の定番スポットです。'
+    },
+    {
+      latlng: [35.6458, 139.6925],
+      color: '#00e5c0',
+      emoji: '🌊',
+      title: '目黒川沿い',
+      body: '川沿いをゆっくり北上します。<br>宿山橋経由で川沿いをたっぷり楽しめるルートです。'
+    },
+    {
+      latlng: [35.6470, 139.6918],
+      color: '#4040cc',
+      emoji: '🌉',
+      title: '宿山橋',
+      body: '橋を渡ってMOFFへ。<br>川の景色をここで振り返って。'
+    },
+    {
+      latlng: [35.6480, 139.6961],
+      color: '#ffb3a0',
+      emoji: '🏠',
+      title: 'MOFFオフィス',
+      body: 'CONTRAL NAKAMEGURO 001号室<br>東京都目黒区青葉台1-14-4<br>お疲れさまでした！'
+    },
+  ];
+
+  landmarks.forEach(lm => {
+    const icon = L.divIcon({
+      html: `<div style="
+        width:36px;height:36px;border-radius:50%;
+        background:${lm.color};
+        display:flex;align-items:center;justify-content:center;
+        font-size:18px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.25);
+        border:2px solid white;
+        cursor:pointer;
+      ">${lm.emoji}</div>`,
+      className: '',
+      iconSize: [36, 36],
+      iconAnchor: [18, 18]
+    });
+
+    L.marker(lm.latlng, { icon })
+      .addTo(map)
+      .on('click', () => {
+        document.getElementById('popup-title').innerHTML = lm.emoji + ' ' + lm.title;
+        document.getElementById('popup-body').innerHTML = lm.body;
+        document.getElementById('map-popup').style.display = 'block';
+      });
+  });
+}
+
+const pages = ['hero-page','map-page','steps-page','arrival-page'];
+
+function showPage(id, idx) {
+  pages.forEach(p => document.getElementById(p).style.display = 'none');
+  document.getElementById(id).style.display = 'flex';
+  window.scrollTo(0, 0);
+  if (id === 'map-page') {
+    setTimeout(initMap, 100);
+  }
+}
+</script>
+</body>
+</html>
